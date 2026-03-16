@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | UrbanThread</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <style>
+        /* Unique 3D Spotlight Section */
+        .spotlight-3d {
+            perspective: 2000px;
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--bg-color), rgba(233, 69, 96, 0.05));
+        }
+
+        .card-3d-wrap {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+
+        .card-3d-wrap:hover {
+            transform: rotateY(-10deg) rotateX(5deg);
+        }
+
+        .card-3d {
+            position: absolute;
+            inset: 0;
+            background: url('assets/images/blog-3d.png') center/cover;
+            border-radius: 30px;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: flex-end;
+            padding: 40px;
+            overflow: hidden;
+        }
+
+        .card-3d::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent 60%);
+        }
+
+        .card-3d-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            transform: translateZ(50px);
+        }
+
+        .floating-badge {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            background: var(--accent-color);
+            color: var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            transform: translateZ(80px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            animation: floatBadge 3s ease-in-out infinite;
+        }
+
+        @keyframes floatBadge {
+            0%, 100% { transform: translateZ(80px) translateY(0); }
+            50% { transform: translateZ(80px) translateY(-10px); }
+        }
+
+        .blog-card-img-scale {
+            transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .card:hover .blog-card-img-scale {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="bi bi-intersect fs-3 secondary-text me-2"></i>
+                <span class="fw-bold fs-4">UrbanThread</span>
+            </a>
+            
+            <div class="d-flex align-items-center d-lg-none">
+                <button class="btn border-0 d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+                    <i class="bi bi-list fs-2"></i>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="dashboard.html" class="nav-link me-3">Dashboard</a>
+                    <a href="login.html" class="nav-link">Login</a>
+                    <a href="register.html" class="btn btn-primary ms-3">Sign Up</a>
+                    <button class="btn ms-3 border-0" id="themeToggle">
+                        <i class="bi bi-moon-stars-fill fs-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title fw-bold">UrbanThread</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav">
+                <li class="nav-item mb-3"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item mb-3"><a class="nav-link" href="home-2.html">Home 2</a></li>
+                <li class="nav-item mb-3"><a class="nav-link" href="products.html">Products</a></li>
+                <li class="nav-item mb-3"><a class="nav-link" href="services.html">Services</a></li>
+                <li class="nav-item mb-3"><a class="nav-link" href="blog.html">Blog</a></li>
+                <li class="nav-item mb-3"><a class="nav-link" href="contact.html">Contact</a></li>
+                <li class="nav-item mb-3"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                <li class="nav-item mb-3"><a class="nav-link" href="login.html">Login</a></li>
+                <li class="nav-item mb-3"><a class="nav-link" href="register.html">Sign Up</a></li>
+            </ul>
+            <div class="mt-4 pt-4 border-top">
+                <button class="btn btn-outline-primary w-100 d-flex align-items-center justify-content-center gap-2 mobile-theme-toggle">
+                    <i class="bi bi-moon-stars-fill"></i> Switch Appearance
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Title -->
+    <section class="bg-dark text-white py-5">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-3 text-white">Fashion <span class="accent-text">Journal</span></h1>
+            <p class="lead text-white opacity-75">Insights, trends, and stories from the world of UrbanThread.</p>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Sidebar (Appears above posts on mobile) -->
+                <div class="col-lg-4 order-lg-2">
+                    <div class="mb-5 slide-up">
+                        <h5 class="fw-bold mb-4">Search Articles</h5>
+                        <div class="input-group">
+                            <input type="text" class="form-control rounded-start-pill py-3" placeholder="Keywords...">
+                            <button class="btn btn-primary rounded-end-pill px-4"><i class="bi bi-search"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="mb-5 slide-up">
+                        <h5 class="fw-bold mb-4">Categories</h5>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button class="btn btn-outline-dark btn-sm rounded-pill px-3 active">All</button>
+                            <button class="btn btn-outline-dark btn-sm rounded-pill px-3">Style Guide</button>
+                            <button class="btn btn-outline-dark btn-sm rounded-pill px-3">New Drops</button>
+                            <button class="btn btn-outline-dark btn-sm rounded-pill px-3">Behind the Scenes</button>
+                            <button class="btn btn-outline-dark btn-sm rounded-pill px-3">Sustainability</button>
+                        </div>
+                    </div>
+
+                    <div class="slide-up">
+                        <h5 class="fw-bold mb-4">Recent Articles</h5>
+                        <div class="card border-0 mb-3 bg-transparent">
+                            <div class="row g-0 align-items-center">
+                                <div class="col-4">
+                                    <img src="assets/images/blog-5.png" class="img-fluid rounded-3" alt="...">
+                                </div>
+                                <div class="col-8">
+                                    <div class="card-body py-0 ps-3">
+                                        <h6 class="fw-bold mb-1">Winter Luxe Collection</h6>
+                                        <p class="small opacity-75 mb-0">March 15, 2026</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card border-0 mb-4 bg-transparent">
+                            <div class="row g-0 align-items-center">
+                                <div class="col-4">
+                                    <img src="assets/images/blog-6.png" class="img-fluid rounded-3" alt="...">
+                                </div>
+                                <div class="col-8">
+                                    <div class="card-body py-0 ps-3">
+                                        <h6 class="fw-bold mb-1">The Art of Accessories</h6>
+                                        <p class="small opacity-75 mb-0">March 12, 2026</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card border-0 mb-3 bg-transparent">
+                            <div class="row g-0 align-items-center">
+                                <div class="col-4">
+                                    <img src="assets/images/blog-recent-3.png" class="img-fluid rounded-3" alt="...">
+                                </div>
+                                <div class="col-8">
+                                    <div class="card-body py-0 ps-3">
+                                        <h6 class="fw-bold mb-1">Textural Layering Guide</h6>
+                                        <p class="small opacity-75 mb-0">March 10, 2026</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card border-0 mb-3 bg-transparent">
+                            <div class="row g-0 align-items-center">
+                                <div class="col-4">
+                                    <img src="assets/images/blog-recent-4.png" class="img-fluid rounded-3" alt="...">
+                                </div>
+                                <div class="col-8">
+                                    <div class="card-body py-0 ps-3">
+                                        <h6 class="fw-bold mb-1">Modern Leather Goods</h6>
+                                        <p class="small opacity-75 mb-0">March 08, 2026</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 slide-up">
+                        <h5 class="fw-bold mb-4">Popular Tags</h5>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="#" class="btn btn-sm btn-outline-dark rounded-pill px-3">#minimalism</a>
+                            <a href="#" class="btn btn-sm btn-outline-dark rounded-pill px-3">#streetwear</a>
+                            <a href="#" class="btn btn-sm btn-outline-dark rounded-pill px-3">#ecofriendly</a>
+                            <a href="#" class="btn btn-sm btn-outline-dark rounded-pill px-3">#lookbook</a>
+                            <a href="#" class="btn btn-sm btn-outline-dark rounded-pill px-3">#winter2026</a>
+                            <a href="#" class="btn btn-sm btn-outline-dark rounded-pill px-3">#bespoke</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Feed -->
+                <div class="col-lg-8 order-lg-1">
+                    <div class="row g-4">
+                        <!-- 8 blog cards for content density -->
+                        <div class="col-md-6 slide-up">
+                            <div class="card h-100 overflow-hidden border-0 shadow-sm">
+                                <div class="overflow-hidden">
+                                    <img src="assets/images/blog-1.png" class="card-img-top blog-card-img-scale" alt="Blog">
+                                </div>
+                                <div class="card-body p-4">
+                                    <p class="secondary-text small fw-bold mb-2">STYLE GUIDE</p>
+                                    <h4 class="card-title fw-bold mb-3">Mastering the Minimalist Aesthetic</h4>
+                                    <p class="card-text opacity-75">Learn how to build a versatile wardrobe with just a few premium pieces that never go out of style.</p>
+                                    <a href="#" class="btn btn-link secondary-text text-decoration-none p-0 fw-bold">Read More <i class="bi bi-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 slide-up">
+                            <div class="card h-100 overflow-hidden border-0 shadow-sm">
+                                <div class="overflow-hidden">
+                                    <img src="assets/images/blog-stealth.png" class="card-img-top blog-card-img-scale" alt="Blog">
+                                </div>
+                                <div class="card-body p-4">
+                                    <p class="secondary-text small fw-bold mb-2">NEW DROPS</p>
+                                    <h4 class="card-title fw-bold mb-3">The Urban Stealth Collection</h4>
+                                    <p class="card-text opacity-75">An inside look at our latest collection inspired by city lights and modern architecture.</p>
+                                    <a href="#" class="btn btn-link secondary-text text-decoration-none p-0 fw-bold">Read More <i class="bi bi-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 slide-up">
+                            <div class="card h-100 overflow-hidden border-0 shadow-sm">
+                                <div class="overflow-hidden">
+                                    <img src="assets/images/blog-3.png" class="card-img-top blog-card-img-scale" alt="Blog">
+                                </div>
+                                <div class="card-body p-4">
+                                    <p class="secondary-text small fw-bold mb-2">SUSTAINABILITY</p>
+                                    <h4 class="card-title fw-bold mb-3">Fashion with a Conscience</h4>
+                                    <p class="card-text opacity-75">Why we choose organic cotton and recycled materials for our premium threads.</p>
+                                    <a href="#" class="btn btn-link secondary-text text-decoration-none p-0 fw-bold">Read More <i class="bi bi-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 slide-up">
+                            <div class="card h-100 overflow-hidden border-0 shadow-sm">
+                                <div class="overflow-hidden">
+                                    <img src="assets/images/blog-4.png" class="card-img-top blog-card-img-scale" alt="Blog">
+                                </div>
+                                <div class="card-body p-4">
+                                    <p class="secondary-text small fw-bold mb-2">BEHIND THE SCENES</p>
+                                    <h4 class="card-title fw-bold mb-3">Our Design Process</h4>
+                                    <p class="card-text opacity-75">From initial sketch to the final stitch. See how UrbanThread pieces come to life.</p>
+                                    <a href="#" class="btn btn-link secondary-text text-decoration-none p-0 fw-bold">Read More <i class="bi bi-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="mt-5 slide-up">
+                        <nav>
+                            <ul class="pagination">
+                                <li class="page-item active"><a class="page-link border-0 rounded-circle mx-1 bg-primary text-white" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link border-0 rounded-circle mx-1" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link border-0 rounded-circle mx-1" href="#"><i class="bi bi-chevron-right"></i></a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 3D Spotlight Section -->
+    <section class="spotlight-3d overflow-hidden">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 slide-up">
+                    <div class="card-3d-wrap">
+                        <div class="floating-badge">Trending Story</div>
+                        <div class="card-3d">
+                            <div class="card-3d-content">
+                                <p class="text-uppercase small fw-bold mb-2 opacity-75">Digital Lookbook</p>
+                                <h1 class="display-5 fw-bold mb-0">The Infinite <br> Urban Horizon</h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 slide-up" style="transition-delay: 0.2s;">
+                    <h2 class="display-5 fw-bold mb-4">Redefining the <span class="secondary-text">City Aesthetic</span></h2>
+                    <p class="lead opacity-75 mb-4">Our latest feature explores how urban architecture influences modern silhouettes. We sat down with our lead designers to discuss the philosophy of "Structural Comfort."</p>
+                    <div class="row g-4 mb-5">
+                        <div class="col-6">
+                            <h4 class="fw-bold mb-0">150+</h4>
+                            <p class="small opacity-75">Articles Published</p>
+                        </div>
+                        <div class="col-6">
+                            <h4 class="fw-bold mb-0">50k+</h4>
+                            <p class="small opacity-75">Monthly Readers</p>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-primary btn-lg px-5 py-3 rounded-pill shadow">Read the Feature</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <a class="d-flex align-items-center text-white text-decoration-none mb-3" href="#">
+                        <i class="bi bi-intersect fs-3 secondary-text me-2"></i>
+                        <span class="fw-bold fs-4">UrbanThread</span>
+                    </a>
+                    <p class="opacity-75 mb-4">Premium fashion brand for the modern individual. We believe in quality, sustainability, and elegance.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-2">
+                    <h5 class="fw-bold mb-4">Quick Links</h5>
+                    <ul class="nav flex-column">
+                        <li><a href="index.html" class="nav-link">Home</a></li>
+                        <li><a href="products.html" class="nav-link">Products</a></li>
+                        <li><a href="blog.html" class="nav-link">Blog</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-2">
+                    <h5 class="fw-bold mb-4">Services</h5>
+                    <ul class="nav flex-column">
+                        <li><a href="services.html" class="nav-link">Personal Styling</a></li>
+                        <li><a href="services.html" class="nav-link">Custom Tailoring</a></li>
+                        <li><a href="services.html" class="nav-link">Gift Packaging</a></li>
+                        <li><a href="services.html" class="nav-link">Fast Delivery</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-4">Newsletter</h5>
+                    <p class="opacity-75">Get the latest fashion news and exclusive offers.</p>
+                    <form class="newsletter-form">
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control rounded-start-pill border-0" placeholder="Email address" required>
+                            <button class="btn btn-secondary rounded-end-pill px-4" type="submit">Join</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="opacity-25">
+            <div class="text-center pt-3">
+                <p class="opacity-75 mb-0">&copy; 2026 UrbanThread Fashion. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop"><i class="bi bi-arrow-up"></i></button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

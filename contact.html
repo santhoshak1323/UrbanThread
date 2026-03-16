@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | UrbanThread</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+</head>
+<body>
+
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="bi bi-intersect fs-3 secondary-text me-2"></i>
+                <span class="fw-bold fs-4">UrbanThread</span>
+            </a>
+            
+            <div class="d-flex align-items-center d-lg-none">
+                <button class="btn border-0 d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+                    <i class="bi bi-list fs-2"></i>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="dashboard.html" class="nav-link me-3">Dashboard</a>
+                    <a href="login.html" class="nav-link">Login</a>
+                    <a href="register.html" class="btn btn-primary ms-3">Sign Up</a>
+                    <button class="btn ms-3 border-0" id="themeToggle">
+                        <i class="bi bi-moon-stars-fill fs-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title fw-bold">UrbanThread</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav">
+                <li class="nav-item mb-3"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item mb-3"><a class="nav-link" href="home-2.html">Home 2</a></li>
+                <li class="nav-item mb-3"><a class="nav-link" href="products.html">Products</a></li>
+                <li class="nav-item mb-3"><a class="nav-link" href="services.html">Services</a></li>
+                <li class="nav-item mb-3"><a class="nav-link" href="blog.html">Blog</a></li>
+                <li class="nav-item mb-3"><a class="nav-link active" href="contact.html">Contact</a></li>
+                <li class="nav-item mb-3"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                <li class="nav-item mb-3"><a class="nav-link" href="login.html">Login</a></li>
+                <li class="nav-item mb-3"><a class="nav-link" href="register.html">Sign Up</a></li>
+            </ul>
+            <div class="mt-4 pt-4 border-top">
+                <button class="btn btn-outline-primary w-100 d-flex align-items-center justify-content-center gap-2 mobile-theme-toggle">
+                    <i class="bi bi-moon-stars-fill"></i> Switch Appearance
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="bg-dark text-white py-5">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-3 text-white">Get in <span class="accent-text">Touch</span></h1>
+            <p class="lead text-white opacity-75">We're here to help you find your perfect thread.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Contact Form -->
+                <div class="col-12 slide-up">
+                    <div class="card p-4 p-md-5 border-0 shadow-sm">
+                        <h3 class="fw-bold mb-4">Send us a Message</h3>
+                        <form id="contactForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Name</label>
+                                    <input type="text" class="form-control py-3" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Email</label>
+                                    <input type="email" class="form-control py-3" placeholder="Email Address" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Phone</label>
+                                    <input type="tel" class="form-control py-3" placeholder="Phone Number">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Message</label>
+                                    <textarea class="form-control py-3" rows="5" placeholder="How can we help?" required></textarea>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-primary btn-lg w-100">Send Message</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Contact Details -->
+                <div class="col-12 slide-up">
+                    <div class="card p-4 p-md-5 border-0 shadow-sm">
+                        <h3 class="fw-bold mb-4 text-center">Contact Details</h3>
+                        <div class="row mt-4">
+                            <div class="col-md-4 mb-4 mb-md-0">
+                                <div class="d-flex align-items-center mb-3 justify-content-center">
+                                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px; flex-shrink: 0;">
+                                        <i class="bi bi-geo-alt fs-5"></i>
+                                    </div>
+                                    <h6 class="fw-bold mb-0">Our Location</h6>
+                                </div>
+                                <p class="opacity-75 mb-0 text-center">123 Fashion Ave, Suite 500<br>Urban District, NY 10001</p>
+                            </div>
+                            <div class="col-md-4 mb-4 mb-md-0">
+                                <div class="d-flex align-items-center mb-3 justify-content-center">
+                                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px; flex-shrink: 0;">
+                                        <i class="bi bi-envelope fs-5"></i>
+                                    </div>
+                                    <h6 class="fw-bold mb-0">Email Us</h6>
+                                </div>
+                                <p class="opacity-75 mb-0 text-center">hello@urbanthread.com<br>support@urbanthread.com</p>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="d-flex align-items-center mb-3 justify-content-center">
+                                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px; flex-shrink: 0;">
+                                        <i class="bi bi-telephone fs-5"></i>
+                                    </div>
+                                    <h6 class="fw-bold mb-0">Call Us</h6>
+                                </div>
+                                <p class="opacity-75 mb-0 text-center">+1 (800) 123-4567<br>Mon - Fri: 9am - 6pm</p>
+                            </div>
+                        </div>
+
+                        <!-- Socials -->
+                        <div class="text-center mt-5">
+                            <h5 class="fw-bold mb-4">Follow Our Journey</h5>
+                            <div class="d-flex gap-3 justify-content-center">
+                                <a href="#" class="btn btn-outline-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;"><i class="bi bi-instagram"></i></a>
+                                <a href="#" class="btn btn-outline-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;"><i class="bi bi-facebook"></i></a>
+                                <a href="#" class="btn btn-outline-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;"><i class="bi bi-twitter-x"></i></a>
+                                <a href="#" class="btn btn-outline-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;"><i class="bi bi-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Map Feed -->
+    <section class="slide-up">
+        <div class="container-fluid p-0">
+            <div class="ratio ratio-21x9" style="min-height: 450px;">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.119763973046!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1709123456789!5m2!1sen!2s" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <a class="d-flex align-items-center text-white text-decoration-none mb-3" href="#">
+                        <i class="bi bi-intersect fs-3 secondary-text me-2"></i>
+                        <span class="fw-bold fs-4">UrbanThread</span>
+                    </a>
+                    <p class="opacity-75 mb-4">Premium fashion brand for the modern individual. We believe in quality, sustainability, and elegance.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-2">
+                    <h5 class="fw-bold mb-4">Quick Links</h5>
+                    <ul class="nav flex-column">
+                        <li><a href="index.html" class="nav-link">Home</a></li>
+                        <li><a href="products.html" class="nav-link">Products</a></li>
+                        <li><a href="blog.html" class="nav-link">Blog</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-2">
+                    <h5 class="fw-bold mb-4">Services</h5>
+                    <ul class="nav flex-column">
+                        <li><a href="services.html" class="nav-link">Personal Styling</a></li>
+                        <li><a href="services.html" class="nav-link">Custom Tailoring</a></li>
+                        <li><a href="services.html" class="nav-link">Gift Packaging</a></li>
+                        <li><a href="services.html" class="nav-link">Fast Delivery</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-4">Newsletter</h5>
+                    <p class="opacity-75">Get the latest fashion news and exclusive offers.</p>
+                    <form class="newsletter-form">
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control rounded-start-pill border-0" placeholder="Email address" required>
+                            <button class="btn btn-secondary rounded-end-pill px-4" type="submit">Join</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="opacity-25">
+            <div class="text-center pt-3">
+                <p class="opacity-75 mb-0">&copy; 2026 UrbanThread Fashion. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop"><i class="bi bi-arrow-up"></i></button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for contacting UrbanThread! Our team will get back to you shortly.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

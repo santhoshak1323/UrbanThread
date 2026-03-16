@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UrbanThread | Home v2</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <style>
+        .hero-v2 {
+            height: 100vh;
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/images/hero-2.png') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-v2-content {
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .split-reveal {
+            overflow: hidden;
+            display: inline-block;
+            vertical-align: top;
+        }
+
+        .split-reveal span {
+            display: block;
+            transform: translateY(100%);
+            animation: splitReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        /* Metallic Heading Shine */
+        .shine-text {
+            background: linear-gradient(90deg, #fff 0%, #fff 45%, var(--accent-color) 50%, #fff 55%, #fff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShine 4s linear infinite;
+        }
+
+        @keyframes textShine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        @keyframes splitReveal {
+            from {
+                transform: translateY(100%) scale(0.9);
+                letter-spacing: 15px;
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0) scale(1);
+                letter-spacing: 5px;
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .hero-v2-content .btn {
+            animation: slideUp 1s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        .category-item {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .category-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+        }
+
+        .category-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Unique Lookbook Reveal */
+        .lookbook-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            height: 300px;
+            opacity: 0;
+            transform: scale(0.8) translateY(30px);
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .lookbook-item.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .lookbook-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .lookbook-item:hover img {
+            transform: scale(1.15) rotate(2deg);
+        }
+
+        .lookbook-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(26, 26, 46, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .lookbook-item:hover .lookbook-overlay {
+            opacity: 1;
+        }
+
+        .lookbook-btn {
+            padding: 10px 25px;
+            background: var(--accent-color);
+            color: var(--primary-color);
+            border-radius: 50px;
+            font-weight: 700;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .lookbook-item:hover .lookbook-btn {
+            transform: translateY(0);
+        }
+
+        /* Unique Step Reveal for How It Works */
+        .step-reveal {
+            opacity: 0;
+            transform: translateY(40px) scale(0.8);
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .step-reveal.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .step-circle {
+            position: relative;
+            z-index: 1;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.4s ease;
+        }
+
+        .step-circle::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border: 2px solid var(--accent-color);
+            border-radius: 50%;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.5s ease;
+        }
+
+        .step-reveal.visible .step-circle::before {
+            animation: stepPulse 2s infinite;
+        }
+
+        @keyframes stepPulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: scale(1.6);
+                opacity: 0;
+            }
+        }
+
+        .step-reveal:hover .step-circle {
+            transform: rotateY(360deg) scale(1.1);
+            background-color: var(--secondary-color) !important;
+        }
+
+        .step-reveal h5 {
+            transition: color 0.4s ease;
+        }
+
+        .step-reveal:hover h5 {
+            color: var(--accent-color);
+        }
+
+        /* Unique 3D Tilt Entrance for Trending */
+        .tilt-reveal {
+            opacity: 0;
+            transform: perspective(1000px) rotateX(20deg) translateY(50px) scale(0.9);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .tilt-reveal.visible {
+            opacity: 1;
+            transform: perspective(1000px) rotateX(0) translateY(0) scale(1);
+        }
+
+        .trending-card {
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+            cursor: pointer;
+        }
+
+        .trending-card:hover {
+            transform: translateY(-15px) rotateY(5deg);
+            box-shadow: -15px 20px 40px rgba(0, 0, 0, 0.2) !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header same as index.html -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="bi bi-intersect fs-3 secondary-text me-2"></i>
+                <span class="fw-bold fs-4">UrbanThread</span>
+            </a>
+
+            <div class="d-flex align-items-center d-lg-none">
+                <button class="btn border-0 d-lg-none" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#mobileMenu">
+                    <i class="bi bi-list fs-2"></i>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="home-2.html">Home 2</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="dashboard.html" class="nav-link me-3">Dashboard</a>
+                    <a href="login.html" class="nav-link">Login</a>
+                    <a href="register.html" class="btn btn-primary ms-3">Sign Up</a>
+                    <button class="btn ms-3 border-0" id="themeToggle">
+                        <i class="bi bi-moon-stars-fill fs-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Offcanvas same as index.html -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title fw-bold">UrbanThread</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav">
+                <li class="nav-item mb-3"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item mb-3"><a class="nav-link active" href="home-2.html">Home 2</a></li>
+                <li class="nav-item mb-3"><a class="nav-link" href="products.html">Products</a></li>
+                <li class="nav-item mb-3"><a class="nav-link" href="services.html">Services</a></li>
+                <li class="nav-item mb-3"><a class="nav-link" href="blog.html">Blog</a></li>
+                <li class="nav-item mb-3"><a class="nav-link" href="contact.html">Contact</a></li>
+                <li class="nav-item mb-3"><a class="nav-link" href="login.html">Login</a></li>
+                <li class="nav-item mb-3"><a class="nav-link" href="register.html">Sign Up</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Hero v2 -->
+    <section class="hero-v2">
+        <div class="container hero-v2-content">
+            <h1 class="display-2 fw-bold mb-3 split-reveal"><span class="shine-text">Elevate Your Lifestyle</span></h1>
+            <p class="lead mb-5 px-md-5 mx-auto split-reveal" style="display: block; color: white !important;"><span
+                    style="animation-delay: 0.2s; text-transform: none; letter-spacing: normal;">Exclusive drops,
+                    timeless designs, and unmatched quality. Experience the future of urban fashion today.</span></p>
+            <div class="split-reveal">
+                <div style="animation: slideUp 1s ease 0.4s forwards; transform: translateY(100%); opacity: 0;">
+                    <a href="products.html" class="btn btn-primary btn-lg px-5 py-3 rounded-pill">View Lookbook</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Unique Bokeh Generator for Home 2
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('bokehContainer');
+            for (let i = 0; i < 15; i++) {
+                const bokeh = document.createElement('div');
+                bokeh.className = 'bokeh';
+                const size = Math.random() * 200 + 100;
+                bokeh.style.width = size + 'px';
+                bokeh.style.height = size + 'px';
+                bokeh.style.left = Math.random() * 100 + '%';
+                bokeh.style.top = Math.random() * 100 + '%';
+                bokeh.style.setProperty('--mx', (Math.random() * 400 - 200) + 'px');
+                bokeh.style.setProperty('--my', (Math.random() * 400 - 200) + 'px');
+                bokeh.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                bokeh.style.animationDelay = (Math.random() * -20) + 's';
+                container.appendChild(bokeh);
+            }
+        });
+    </script>
+
+    <!-- Trending Styles -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="text-center mb-5 tilt-reveal">Trending <span class="secondary-text">Styles</span></h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 tilt-reveal">
+                    <div class="card h-100 trending-card overflow-hidden">
+                        <img src="assets/images/trending-1.png" class="card-img-top" alt="Product">
+                        <div class="card-body text-center">
+                            <h5>Luxe Parka</h5>
+                            <p class="accent-text fw-bold">$299.00</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- 4 cards as per rule -->
+                <div class="col-md-6 col-lg-3 tilt-reveal" style="transition-delay: 0.1s;">
+                    <div class="card h-100 trending-card overflow-hidden">
+                        <img src="assets/images/trending-2.png" class="card-img-top" alt="Product">
+                        <div class="card-body text-center">
+                            <h5>Urban Vest</h5>
+                            <p class="accent-text fw-bold">$149.00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 tilt-reveal" style="transition-delay: 0.2s;">
+                    <div class="card h-100 trending-card overflow-hidden">
+                        <img src="assets/images/trending-3.png" class="card-img-top" alt="Product">
+                        <div class="card-body text-center">
+                            <h5>Silk Shirt</h5>
+                            <p class="accent-text fw-bold">$120.00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 tilt-reveal" style="transition-delay: 0.3s;">
+                    <div class="card h-100 trending-card overflow-hidden">
+                        <img src="assets/images/trending-4.png" class="card-img-top" alt="Product">
+                        <div class="card-body text-center">
+                            <h5>Slim Denims</h5>
+                            <p class="accent-text fw-bold">$89.00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Categories Grid -->
+    <section class="section-padding bg-light-section">
+        <div class="container">
+            <h2 class="text-center mb-5 slide-up">Our <span class="secondary-text">Collections</span></h2>
+            <div class="row g-4">
+                <div class="col-md-6 slide-up">
+                    <div class="category-item">
+                        <img src="assets/images/lifestyle.png" alt="Outerwear">
+                        <div class="category-overlay">
+                            <h3 class="mb-0">Outerwear</h3>
+                            <p class="mb-0">120+ Products</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 slide-up">
+                    <div class="category-item">
+                        <img src="assets/images/products.png" alt="Accessories">
+                        <div class="category-overlay">
+                            <h3 class="mb-0">Accessories</h3>
+                            <p class="mb-0">45+ Products</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fashion Lookbook -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="text-center mb-5 lookbook-reveal">Fashion <span class="secondary-text">Lookbook</span></h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="lookbook-item lookbook-reveal">
+                        <img src="assets/images/lookbook-1.png" alt="Lookbook 1">
+                        <div class="lookbook-overlay">
+                            <div class="lookbook-btn">Summer Glow</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="lookbook-item lookbook-reveal" style="transition-delay: 0.1s;">
+                        <img src="assets/images/lookbook-2.png" alt="Lookbook 2">
+                        <div class="lookbook-overlay">
+                            <div class="lookbook-btn">Urban Core</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="lookbook-item lookbook-reveal" style="transition-delay: 0.2s;">
+                        <img src="assets/images/lookbook-3.png" alt="Lookbook 3">
+                        <div class="lookbook-overlay">
+                            <div class="lookbook-btn">Luxe Street</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="lookbook-item lookbook-reveal" style="transition-delay: 0.3s;">
+                        <img src="assets/images/lookbook-4.png" alt="Lookbook 4">
+                        <div class="lookbook-overlay">
+                            <div class="lookbook-btn">Gold Series</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="lookbook-item lookbook-reveal" style="transition-delay: 0.4s;">
+                        <img src="assets/images/lookbook-5.png" alt="Lookbook 5">
+                        <div class="lookbook-overlay">
+                            <div class="lookbook-btn">Midnight Pack</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="lookbook-item lookbook-reveal" style="transition-delay: 0.5s;">
+                        <img src="assets/images/lookbook-6.png" alt="Lookbook 6">
+                        <div class="lookbook-overlay">
+                            <div class="lookbook-btn">Winter Edge</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How Shopping Works -->
+    <section class="section-padding mb-5">
+        <div class="container">
+            <h2 class="text-center mb-5 step-reveal">How It <span class="secondary-text">Works</span></h2>
+            <div class="row g-4 text-center">
+                <div class="col-md-6 col-lg-3 step-reveal">
+                    <div class="px-4">
+                        <span
+                            class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-circle fs-4 mb-4 step-circle"
+                            style="width: 60px; height: 60px;">1</span>
+                        <h5>Select Items</h5>
+                        <p class="opacity-75">Browse our curated collection of premium urban wear.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 step-reveal" style="transition-delay: 0.15s;">
+                    <div class="px-4">
+                        <span
+                            class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-circle fs-4 mb-4 step-circle"
+                            style="width: 60px; height: 60px;">2</span>
+                        <h5>Custom Fit</h5>
+                        <p class="opacity-75">Use our smart sizing guide for your perfect fit.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 step-reveal" style="transition-delay: 0.3s;">
+                    <div class="px-4">
+                        <span
+                            class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-circle fs-4 mb-4 step-circle"
+                            style="width: 60px; height: 60px;">3</span>
+                        <h5>Secure Pay</h5>
+                        <p class="opacity-75">Fast checkout with end-to-end encryption.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 step-reveal" style="transition-delay: 0.45s;">
+                    <div class="px-4">
+                        <span
+                            class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-circle fs-4 mb-4 step-circle"
+                            style="width: 60px; height: 60px;">4</span>
+                        <h5>Fast Ship</h5>
+                        <p class="opacity-75">Receive your items in 2-3 business days.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter CTA -->
+    <section class="section-padding" style="background-color: var(--accent-color); color: var(--primary-color);">
+        <div class="container text-center">
+            <h2 class="display-5 fw-bold mb-3">Stay in the Loop</h2>
+            <p class="lead mb-4">Be the first to hear about new drops and exclusive offers.</p>
+            <form class="newsletter-form mx-auto" style="max-width: 500px;">
+                <div class="input-group">
+                    <input type="email" class="form-control rounded-start-pill py-3" placeholder="your@email.com"
+                        required>
+                    <button class="btn btn-primary rounded-end-pill px-5" type="submit">Subscribe</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer same as index.html -->
+    <footer class="mt-0">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <a class="d-flex align-items-center text-white text-decoration-none mb-3" href="#">
+                        <i class="bi bi-intersect fs-3 secondary-text me-2"></i>
+                        <span class="fw-bold fs-4">UrbanThread</span>
+                    </a>
+                    <p class="opacity-75 mb-4">Premium fashion brand for the modern individual. We believe in quality,
+                        sustainability, and elegance.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-2">
+                    <h5 class="fw-bold mb-4">Quick Links</h5>
+                    <ul class="nav flex-column">
+                        <li><a href="index.html" class="nav-link">Home</a></li>
+                        <li><a href="products.html" class="nav-link">Products</a></li>
+                        <li><a href="blog.html" class="nav-link">Blog</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-2">
+                    <h5 class="fw-bold mb-4">Services</h5>
+                    <ul class="nav flex-column">
+                        <li><a href="services.html" class="nav-link">Personal Styling</a></li>
+                        <li><a href="services.html" class="nav-link">Custom Tailoring</a></li>
+                        <li><a href="services.html" class="nav-link">Gift Packaging</a></li>
+                        <li><a href="services.html" class="nav-link">Fast Delivery</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-4">Newsletter</h5>
+                    <p class="opacity-75">Get the latest fashion news and exclusive offers.</p>
+                    <form class="newsletter-form">
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control rounded-start-pill border-0"
+                                placeholder="Email address" required>
+                            <button class="btn btn-secondary rounded-end-pill px-4" type="submit">Join</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="opacity-25">
+            <div class="text-center pt-3">
+                <p class="opacity-75 mb-0">&copy; 2026 UrbanThread Fashion. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop"><i class="bi bi-arrow-up"></i></button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
