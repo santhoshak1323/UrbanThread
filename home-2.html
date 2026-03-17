@@ -119,6 +119,11 @@
             color: white;
         }
 
+        .category-overlay h3,
+        .category-overlay p {
+            color: white !important;
+        }
+
         .category-item:hover img {
             transform: scale(1.1);
         }
@@ -258,6 +263,10 @@
             transform: translateY(-15px) rotateY(5deg);
             box-shadow: -15px 20px 40px rgba(0, 0, 0, 0.2) !important;
         }
+
+        .hero-v2-content span {
+            color: inherit !important;
+        }
     </style>
 </head>
 
@@ -287,11 +296,13 @@
                     <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
                     <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
                 </ul>
-                <div class="d-flex align-items-center">
-                    <a href="dashboard.html" class="nav-link me-3">Dashboard</a>
-                    <a href="login.html" class="nav-link">Login</a>
-                    <a href="register.html" class="btn btn-primary ms-3">Sign Up</a>
-                    <button class="btn ms-3 border-0" id="themeToggle">
+                <div class="d-flex align-items-center gap-2">
+                    <a href="dashboard.html" class="btn btn-dashboard d-flex align-items-center">
+                        <i class="bi bi-grid-fill me-2"></i> Dashboard
+                    </a>
+                    <a href="login.html" class="btn btn-outline-primary ms-2">Login</a>
+                    <a href="register.html" class="btn btn-primary ms-2">Sign Up</a>
+                    <button class="btn ms-2 border-0" id="themeToggle">
                         <i class="bi bi-moon-stars-fill fs-5"></i>
                     </button>
                 </div>
@@ -408,7 +419,7 @@
             <div class="row g-4">
                 <div class="col-md-6 slide-up">
                     <div class="category-item">
-                        <img src="assets/images/lifestyle.png" alt="Outerwear">
+                        <img src="assets/images/home_outerwear.png" alt="Outerwear">
                         <div class="category-overlay">
                             <h3 class="mb-0">Outerwear</h3>
                             <p class="mb-0">120+ Products</p>
@@ -417,7 +428,7 @@
                 </div>
                 <div class="col-md-6 slide-up">
                     <div class="category-item">
-                        <img src="assets/images/products.png" alt="Accessories">
+                        <img src="assets/images/home_accessories.png" alt="Accessories">
                         <div class="category-overlay">
                             <h3 class="mb-0">Accessories</h3>
                             <p class="mb-0">45+ Products</p>

@@ -51,6 +51,29 @@ html, body {
     position: relative;
 }
 
+/* Dashboard Button Styling */
+.btn-dashboard {
+    background: rgba(26, 26, 46, 0.05);
+    border: 1px solid rgba(26, 26, 46, 0.1);
+    color: var(--primary-color) !important;
+    padding: 8px 18px;
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+[data-theme="dark"] .btn-dashboard {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-dark) !important;
+}
+
+.btn-dashboard:hover {
+    background: var(--secondary-color);
+    color: white !important;
+    border-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
 h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
     letter-spacing: -0.5px;
@@ -92,8 +115,13 @@ p, span, label, li {
     transition: var(--transition);
 }
 
-.nav-link:hover::after {
+.nav-link:hover::after,
+.nav-link.active::after {
     transform: scaleX(1);
+}
+
+.nav-link.active {
+    color: var(--secondary-color) !important;
 }
 
 /* Button Styling */
@@ -170,6 +198,56 @@ p, span, label, li {
 [data-theme="dark"] .pagination .page-item.active .page-link {
     background-color: var(--secondary-color);
     border-color: var(--secondary-color);
+}
+
+/* Override Bootstrap Blue Defaults */
+.btn-outline-primary {
+    color: var(--secondary-color) !important;
+    border-color: var(--secondary-color) !important;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--secondary-color) !important;
+    border-color: var(--secondary-color) !important;
+    color: #fff !important;
+}
+
+[data-theme="dark"] .btn-outline-primary {
+    color: var(--accent-color) !important;
+    border-color: var(--accent-color) !important;
+}
+
+[data-theme="dark"] .btn-outline-primary:hover {
+    background-color: var(--accent-color) !important;
+    color: var(--primary-color) !important;
+}
+
+.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+
+[data-theme="dark"] .bg-primary {
+    background-color: var(--secondary-color) !important;
+}
+
+.text-primary {
+    color: var(--secondary-color) !important;
+}
+
+[data-theme="dark"] .text-primary {
+    color: var(--accent-color) !important;
+}
+
+.btn-primary:active, .btn-primary:focus {
+    background-color: var(--secondary-color) !important;
+    border-color: var(--secondary-color) !important;
+    box-shadow: 0 0 0 0.25rem rgba(233, 69, 96, 0.25) !important;
+}
+
+[data-theme="dark"] .btn-primary:active, [data-theme="dark"] .btn-primary:focus {
+    background-color: var(--accent-color) !important;
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 0 0.25rem rgba(255, 211, 105, 0.25) !important;
 }
 
 /* Card Styling */
@@ -633,6 +711,14 @@ footer a:hover i {
     cursor: pointer;
     z-index: 1000;
     box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: var(--transition);
+}
+
+#backToTop:hover {
+    background-color: var(--accent-color);
+    color: var(--primary-color) !important;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(233, 69, 96, 0.4);
 }
 
 /* --- Responsive & Contrast Fixes --- */
