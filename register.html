@@ -149,6 +149,14 @@
         [data-theme="dark"] .theme-floating-btn {
             background: rgba(30, 41, 59, 0.7);
         }
+        .form-check-input:checked {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        [data-theme="dark"] .form-check-input {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
     </style>
 </head>
 <body>
@@ -187,6 +195,15 @@
                 </div>
             </div>
             <button type="submit" class="btn btn-primary w-100 py-3 fw-bold mb-3" onclick="location.href='dashboard.html'; return false;">Sign Up</button>
+            <div class="mb-4">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="termsAgree" required>
+                    <label class="form-check-label card-subtext small" for="termsAgree">
+                        I agree to the <a href="#" class="text-decoration-none text-accent">Terms of Service</a> & 
+                        <a href="#" class="text-decoration-none text-accent">Privacy Policy</a>
+                    </label>
+                </div>
+            </div>
             <div class="text-center">
                 <p class="card-subtext small mb-0">Already have an account? <a href="login.html" class="fw-bold text-decoration-none text-accent">Sign In</a></p>
             </div>

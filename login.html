@@ -149,6 +149,14 @@
         [data-theme="dark"] .theme-floating-btn {
             background: rgba(30, 41, 59, 0.7);
         }
+        .form-check-input:checked {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        [data-theme="dark"] .form-check-input {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
     </style>
 </head>
 <body>
@@ -172,12 +180,20 @@
                 <label class="form-label card-header-text small fw-bold">Email Address</label>
                 <input type="email" class="form-control" placeholder="name@company.com" required>
             </div>
-            <div class="mb-5">
+            <div class="mb-3">
                 <div class="d-flex justify-content-between">
                     <label class="form-label card-header-text small fw-bold">Password</label>
                     <a href="#" class="small text-decoration-none text-accent">Forgot?</a>
                 </div>
                 <input type="password" class="form-control" placeholder="••••••••" required>
+            </div>
+            <div class="mb-4">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                    <label class="form-check-label card-header-text small" for="rememberMe">
+                        Remember Me
+                    </label>
+                </div>
             </div>
             <button type="submit" class="btn btn-primary w-100 py-3 fw-bold mb-4" onclick="location.href='dashboard.html'; return false;">Sign In</button>
             <div class="text-center">
